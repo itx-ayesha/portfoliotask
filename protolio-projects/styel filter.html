@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+ 
+</style>
+<body>
+    <body>
+
+<div class="phone-container">
+
+    <!-- PHONE IMAGE -->
+    <img id="phone" src="phone.jfif" class="phone-img" alt="Phone">
+
+    <!-- COLOR SWITCHER -->
+    <div class="color-switcher">
+
+        <span class="color-btn white active" onclick="changePhone('white')"></span>
+
+        <span class="color-btn black" onclick="changePhone('black')"></span>
+
+        <span class="color-btn pink" onclick="changePhone('pink')"></span>
+
+    </div>
+
+</div>
+<script>
+    
+
+const phone = document.getElementById("phone");
+const buttons = document.querySelectorAll(".color-btn");
+
+function changePhone(color){
+
+    phone.style.opacity = 0.3;
+
+    setTimeout(()=>{
+
+        // ⚠️ FIX: tum sirf 1 image use kar rahe ho
+        // isliye same image change nahi ho sakti
+
+        phone.src = "phone.jfif"; // same image fallback
+
+        phone.style.opacity = 1;
+
+    },200);
+
+    buttons.forEach(btn=>{
+        btn.classList.remove("active");
+    });
+
+    document.querySelector("."+color).classList.add("active");
+}
+</script>
+
+
+
+</body>
+</html>
+
+    

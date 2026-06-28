@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Todo List</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    background:#e6e6e6;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+/* Main Card */
+.container{
+    width:600px;
+    background:#cfd8dc;
+    padding:30px;
+    border-radius:20px;
+    border:4px solid #0d9488;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+h1{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+/* Input */
+.input-box{
+    display:flex;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+.input-box input{
+    flex:1;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+}
+
+.input-box button{
+    background:#8b5cf6;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.input-box button:hover{
+    background:#7c3aed;
+}
+
+/* Todo item */
+.todo{
+    background:#eee;
+    padding:12px;
+    border-radius:10px;
+    margin-bottom:10px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+/* Buttons */
+.actions button{
+    border:none;
+    padding:8px 12px;
+    margin-left:5px;
+    border-radius:6px;
+    cursor:pointer;
+    color:white;
+}
+
+.edit{
+    background:#2563eb;
+}
+
+.delete{
+    background:#dc2626;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>ToDo List!</h1>
+
+    <div class="input-box">
+        <input type="text" id="taskInput" placeholder="Add your new ToDo...">
+        <button onclick="addTask()">Add</button>
+    </div>
+
+    <div id="taskList"></div>
+</div>
+
+<script>
+function addTask(){
+    let input = document.getElementById("taskInput");
+    let value = input.value.trim();
+
+    if(value === "") return;
+
+    let list = document.getElementById("taskList");
+
+    let div = document.createElement("div");
+    div.className = "todo";
+
+    div.innerHTML = `
+        <span>${value}</span>
+        <div class="actions">
+            <button class="edit" onclick="editTask(this)">✏</button>
+            <button class="delete" onclick="deleteTask(this)">🗑</button>
+        </div>
+    `;
+
+    list.appendChild(div);
+    input.value = "";
+}
+
+function deleteTask(btn){
+    btn.parentElement.parentElement.remove();
+    
+}
+
+function editTask(btn){
+    let span = btn.parentElement.parentElement.querySelector("span");
+    let newText = prompt("Edit task:", span.innerText);
+    
+    if(newText !== null && newText.trim() !== ""){
+        span.innerText = newText;
+    }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,2117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayesha | Web Developer Portfolio</title>
+    
+    <!-- Google Fonts for image_5a99e0.jpg look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        body{
+    margin:0;
+    font-family:Georgia, serif;
+    background:#fffffe;
+    overflow-x:hidden;
+}
+
+/* NAVBAR */
+.ink-nav{
+    position:fixed;
+    top:20px;
+    left:50%;
+    transform:translateX(-50%);
+
+    width:90%;
+    max-width:1100px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:16px 30px;
+
+    background:#212842;
+    border-radius:40px;
+
+    z-index:9999;
+}
+
+/* BRAND */
+.brand{
+    color:#ecca86;
+    letter-spacing:2px;
+    font-weight:bold;
+}
+
+/* MENU */
+.menu{
+    display:flex;
+    gap:30px;
+}
+
+.menu a{
+    color:#ecca86;
+    text-decoration:none;
+    position:relative;
+    transition:0.3s;
+}
+
+.menu a:hover{
+    transform:translateY(-2px);
+}
+
+.menu a::after{
+    content:'';
+    position:absolute;
+    left:0;
+    bottom:-5px;
+    width:0%;
+    height:2px;
+    background:#ecca86;
+    transition:0.3s;
+}
+
+.menu a:hover::after{
+    width:100%;
+}
+
+/* INK EFFECT */
+.ink{
+    position:fixed;
+    width:20px;
+    height:20px;
+    border-radius:50%;
+    background:#ecca86;
+    opacity:0;
+    transform:scale(0);
+    pointer-events:none;
+    z-index:9998;
+}
+
+/* BRAND */
+.brand{
+    letter-spacing:2px;
+    color:#ecca86;
+}
+
+
+  /* -------------------------------------------------------------------------- */
+        /* BASE & BACKGROUND (From image_5a99e0.jpg)                                  */
+        /* -------------------------------------------------------------------------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color:#f9e6bf ; /* Matte cream background */
+            font-family: 'Montserrat', sans-serif;
+            color: #4a4540;
+            padding: 60px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .portfolio-canvas {
+            width: 100%;
+            max-width: 1100px;
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* PRESENTATION SLIDE FRAME (Exact Proportions from image_5a99e0.jpg)        */
+        /* -------------------------------------------------------------------------- */
+        .presentation-slide {
+            background-color: #0b2f50;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+            overflow: hidden;
+            padding: 80px 60px;
+            border-radius: 40px; /* Elegant curved frame */
+            min-height: 580px;
+        }
+
+        .inner-frame {
+            position: absolute;
+            top: 25px;
+            bottom: 25px;
+            left: 25px;
+            right: 25px;
+            border: 1px solid #dcd8cf;
+            pointer-events: none;
+            z-index: 1;
+            border-radius: 40px;
+        }
+
+        /* Washi Tape Accent - Changed text from "Presentation" to "Portfolio" */
+        .washi-tape {
+            position: absolute;
+            background: rgba(235, 230, 220, 0.7);
+            backdrop-filter: blur(1px);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+            transform: rotate(-3deg);
+            padding: 5px 25px;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #8a8279;
+            z-index: 2;
+        }
+
+        .floral-accent {
+            position: absolute;
+            font-family: 'Alex Brush', cursive;
+            font-size: 3.5rem;
+            color: rgba(140, 130, 115, 0.25);
+            pointer-events: none;
+            user-select: none;
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* TYPOGRAPHY & HEADINGS                                                      */
+        /* -------------------------------------------------------------------------- */
+        .main-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            font-weight: 400;
+            color: #3b3732;
+            line-height: 0.9;
+            margin-bottom: 30px;
+        }
+
+        .serif-italic {
+            font-family: 'Alex Brush', cursive;
+            display: block;
+            font-size: 5.5rem;
+            color: #59524a;
+            text-transform: none;
+            margin-left: 40px;
+            margin-top: -5px;
+        }
+
+/* hover animation */
+.capsule-btn:hover {
+    transform: translateY(-3px);
+    background-color: #fff3cf;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+/* click effect */
+.capsule-btn:active {
+    transform: translateY(0px) scale(0.98);
+}
+        /* Layout Grid */
+        .hero-split {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-img-container {
+            width: 100%;
+            height: 420px;
+        }
+
+        .hero-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 4px;
+            filter: sepia(10%) contrast(95%) grayscale(20%);
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* TYPEWRITER ANIMATION STYLES                                               */
+        /* -------------------------------------------------------------------------- */
+        .typewriter-box {
+            min-height: 60px; /* Prevents text jumping */
+            margin-bottom: 35px;
+        }
+
+        .typewriter-text {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: #615b53;
+            font-weight: 400;
+            border-right: 2px solid #59524a; /* Typing Cursor */
+            white-space: normal;
+            letter-spacing: 0.5px;
+            animation: blink 0.75s step-end infinite;
+        }
+
+        @keyframes blink {
+            from, to { border-color: transparent }
+            50% { border-color: #59524a; }
+        }
+
+        /* Responsive Configuration */
+        @media (max-width: 900px) {
+            .hero-split { grid-template-columns: 1fr; gap: 40px; }
+            .presentation-slide { padding: 50px 30px; min-height: auto; }
+            .main-title { font-size: 3.5rem; }
+            .serif-italic { font-size: 4rem; margin-left: 20px; }
+            .hero-img-container { height: 300px; }
+        }
+       .hero-slide{
+    background:#0c2b48;
+    color:#ecca86;
+}
+
+.hero-slide .main-title,
+.hero-slide .serif-italic,
+.hero-slide .typewriter-text{
+    color:#ecca86;
+}
+
+.hero-slide .inner-frame{
+    border:1px solid rgba(248,240,229,.25);
+}
+
+.hero-slide .washi-tape{
+    background:#ecca86;
+    color:#0A4174;
+    font-weight:700;
+}
+.hero-img-container{
+    position:relative;
+}
+
+.floating-badge{
+    position:absolute;
+    background:#ecca86;
+    color:#0A4174;
+    padding:8px 14px;
+    border-radius:30px;
+    font-size:.75rem;
+    font-weight:600;
+    box-shadow:0 8px 20px rgba(0,0,0,.15);
+    animation:floatBadge 3s ease-in-out infinite;
+    z-index:10;
+}
+
+.badge1{
+    top:-15px;
+    left:-20px;
+}
+
+.badge2{
+    top:20px;
+    right:-30px;
+}
+
+.badge3{
+    bottom:40px;
+    left:-30px;
+}
+
+.badge4{
+    bottom:-15px;
+    right:20px;
+}
+
+@keyframes floatBadge{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-8px);
+    }
+} 
+.washi-tape{
+    background:#ecca86;
+    color:#0A4174;
+    font-weight:700;
+}
+/* -------------------------------------------------------------------------- */
+        /* SLIDE 2: PERSONALIZED INTERFACE LAYOUT                                     */
+        /* -------------------------------------------------------------------------- */
+        /* About Slide Gap */
+
+#about{
+    margin-top:40px;
+}
+        .about-split-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 50px;
+            align-items: start;
+            position: relative;
+            z-index: 2;
+            margin-top: 15px;
+        }
+
+        .cursive-section-title {
+            font-family: 'Alex Brush', cursive;
+            font-size: 5rem;
+            font-weight: 400;
+            color: #59524a;
+            line-height: 1;
+            margin-bottom: 20px;
+        }
+
+        /* Professional Summary Paragraph Custom Styling */
+        .professional-summary-para {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: #4a4540;
+            margin-bottom: 25px;
+            max-width: 460px;
+            text-align: justify;
+        }
+
+        /* Written Work Shifting Animations */
+        .animated-profile-bullets {
+            list-style: none;
+            padding-left: 0;
+            margin-bottom: 30px;
+        }
+
+        .animated-profile-bullets li {
+            font-size: 1rem;
+            color: #4a4540;
+            margin-bottom: 12px;
+            padding-left: 25px;
+            position: relative;
+            line-height: 1.5;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), color 0.3s ease;
+            cursor: default;
+        }
+
+        .animated-profile-bullets li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #8a8279;
+            opacity: 0.5;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        .animated-profile-bullets li strong {
+            font-weight: 600;
+            color: #3b3732;
+            width: 100px;
+            display: inline-block;
+        }
+
+        .animated-profile-bullets li:hover {
+            transform: translateX(10px);
+            color: #8a8279;
+        }
+
+        .animated-profile-bullets li:hover::before {
+            opacity: 1;
+            transform: scale(1.2);
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* CLEAN SKILLS CLOUD LAYOUT (NO PERCENTAGES)                                 */
+        /* -------------------------------------------------------------------------- */
+        .skills-clean-area {
+            border-top: 1px dashed rgba(138, 130, 121, 0.3);
+            padding-top: 20px;
+            max-width: 460px;
+        }
+
+        .skills-block-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #3b3732;
+            margin-bottom: 12px;
+            letter-spacing: -0.3px;
+        }
+
+        .skills-tag-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-tag {
+            background-color: #ecca86;
+            color: #59524a;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            border: 1px solid rgba(138, 130, 121, 0.15);
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .skill-tag:hover {
+            background-color: #8a8279;
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        /* Right Structural Stack Setup */
+        .right-visual-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* VINTAGE ARCH FRAME DESIGN RULES                                            */
+        /* -------------------------------------------------------------------------- */
+        .photo-frame-wrapper {
+            display: flex;
+            justify-content: center;
+        }
+
+        .aesthetic-arch-container {
+            position: relative;
+            width: 250px;
+            height: 300px;
+        }
+
+        .aesthetic-arch-frame {
+            width: 100%;
+            height: 100%;
+            border-radius: 130px 130px 0 0;
+            border: 1px solid #c5c2bc;
+            overflow: hidden;
+            background: #fff;
+            padding: 10px;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.04);
+            z-index: 2;
+            transform: rotate(-1.5deg);
+        }
+
+        .aesthetic-arch-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 120px 120px 0 0;
+            filter: sepia(10%);
+        }
+
+        .arch-line-shadow {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 10px;
+            left: 10px;
+            border-radius: 130px 130px 0 0;
+            border: 1px dashed rgba(138, 130, 121, 0.4);
+            z-index: 1;
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* TIMELINE TRACK SYSTEM RULES                                                */
+        /* -------------------------------------------------------------------------- */
+        .track-main-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #3b3732;
+            margin-bottom: 15px;
+            letter-spacing: -0.5px;
+        }
+
+        .timeline-container {
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .timeline-vertical-line {
+            position: absolute;
+            left: 5px;
+            top: 8px;
+            bottom: 12px;
+            width: 1px;
+            background-color: rgba(138, 130, 121, 0.25);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 18px;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-node-dot {
+            position: absolute;
+            left: -25px;
+            top: 6px;
+            width: 11px;
+            height: 11px;
+            background-color: #ffffff;
+            border: 2.5px solid #8a8279;
+            border-radius: 50%;
+            z-index: 2;
+        }
+
+        .track-entry-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #3b3732;
+            margin: 0 0 2px 0;
+            line-height: 1.3;
+        }
+
+        .track-meta-date {
+            font-size: 0.8rem;
+            color: #8a8279;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .track-description {
+            font-size: 0.85rem;
+            line-height: 1.5;
+            color: #615b53;
+            margin: 0;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 900px) {
+            .about-split-layout { grid-template-columns: 1fr; gap: 40px; }
+            .cursive-section-title { font-size: 3.5rem; }
+            .aesthetic-arch-container { width: 220px; height: 260px; }
+        }
+        /* ===== ABOUT ME SLIDE ONLY ===== */
+
+#about{
+    background:#ecca86;
+}
+
+/* Text Colors */
+#about .cursive-section-title,
+#about .track-main-title,
+#about .track-entry-title,
+#about .skills-block-title{
+    color:#082052;
+}
+
+#about .professional-summary-para,
+#about .track-description,
+#about .animated-profile-bullets li,
+#about .track-meta-date{
+    color:#3f4d6b;
+}
+
+/* Soft Glow / Blur Effect */
+#about .cursive-section-title{
+    text-shadow:
+    0 0 8px rgba(8,32,82,.15),
+    0 0 20px rgba(8,32,82,.08);
+}
+
+#about .track-main-title{
+    text-shadow:0 0 10px rgba(8,32,82,.12);
+}
+
+/* Washi Tape */
+#about .washi-tape{
+    background:#082052;
+    color:#ecca86;
+}
+
+/* Skills Tags */
+#about .skill-tag{
+    background:#ecca86;
+    color:#082052;
+    border:1px solid rgba(8,32,82,.15);
+}
+
+#about .skill-tag:hover{
+    background:#082052;
+    color:#ecca86;
+}
+
+/* IMAGE HOVER */
+#about .aesthetic-arch-frame{
+    transition:.6s ease;
+}
+
+#about .aesthetic-arch-frame:hover{
+    transform:translateY(-8px) rotate(-2deg);
+    box-shadow:0 20px 40px rgba(8,32,82,.18);
+}
+
+/* IMAGE */
+#about .aesthetic-arch-frame img{
+    transition:.8s ease;
+}
+
+#about .aesthetic-arch-frame:hover img{
+    transform:scale(1.08);
+    filter:brightness(1.08);
+}
+
+/* Timeline Dots */
+#about .timeline-node-dot{
+    border-color:#082052;
+}
+#about marquee{
+    color:#082052;
+    font-size:14px;
+    font-weight:600;
+    margin-bottom:25px;
+    letter-spacing:1px;
+}
+#about .aesthetic-arch-container{
+    animation:aboutFloat 4s ease-in-out infinite;
+}
+
+@keyframes aboutFloat{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-12px);
+    }
+}
+#about .aesthetic-arch-frame img{
+    transition:all .8s ease;
+}
+
+#about .aesthetic-arch-frame:hover img{
+    transform:scale(1.1) rotate(2deg);
+    filter:brightness(1.1);
+}
+#about .aesthetic-arch-frame:hover{
+    box-shadow:
+    0 20px 40px rgba(8,32,82,.15),
+    0 0 30px rgba(8,32,82,.1);
+}
+        /* -------------------------------------------------------------------------- */
+        /* SLIDE 3: TEXT REVEAL & SUNRISE LIGHTING ECOSYSTEM                          */
+        /* -------------------------------------------------------------------------- */
+
+        .skills-page-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 40px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+            margin-top: 25px;
+        }
+
+        .skills-intro-column {
+            max-width: 440px;
+        }
+
+        .skills-mini-badge {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #8a8279;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 5px;
+        }
+
+        /* ==========================================================================
+   UNIFIED SLIDE SPACING MATRIX (40PX GAP BETWEEN ALL SLIDES)
+   ========================================================================== */
+.presentation-slide, 
+#skills-slide, 
+#projects, 
+#projects-collection-slide, 
+.contact-page {
+    margin-top: 40px !important;
+    margin-bottom: 40px !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* UNIQUE WAO REVEAL TEXT ANIMATION (THE EDITORIAL HIGHLIGHTER)               */
+/* -------------------------------------------------------------------------- */
+.interactive-reveal-text {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.reveal-line {
+    font-size: 0.98rem;
+    line-height: 1.7;
+    color: #59524a;
+    margin: 0;
+    text-align: justify;
+}
+
+.highlight-word {
+    font-weight: 600;
+    color: #3b3732;
+    position: relative;
+    display: inline-block;
+    padding: 0 4px;
+    z-index: 1;
+    cursor: pointer;
+}
+
+.highlight-word::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 2px;
+    width: 0;
+    height: 45%;
+    background-color: #ebdcb9;
+    z-index: -1;
+    transition: width 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    border-radius: 2px;
+}
+
+.reveal-line:hover .highlight-word::after,
+.highlight-word:hover::after {
+    width: 100%;
+}
+
+/* -------------------------------------------------------------------------- */
+/* SUNRISE AMBIENT GLOW SKILL BOXES RULES                                     */
+/* -------------------------------------------------------------------------- */
+.skills-interactive-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.sunrise-glow-box {
+    background: #ffffff;
+    border: 1px solid rgba(138, 130, 121, 0.18);
+    border-radius: 14px;
+    padding: 32px 15px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.01);
+    transition: transform 0.4s cubic-bezier(0.215, 0.610, 0.355, 1), 
+                border-color 0.4s ease,
+                box-shadow 0.4s ease;
+    cursor: pointer;
+}
+
+.sunrise-ambient-light {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 130px;
+    height: 130px;
+    background: radial-gradient(circle, rgba(235, 220, 185, 0.4) 0%, rgba(255,255,255,0) 70%);
+    transform: translate(-50%, -50%) scale(0);
+    transition: transform 0.6s cubic-bezier(0.215, 0.610, 0.355, 1);
+    z-index: 1;
+    pointer-events: none;
+}
+
+.skill-box-content {
+    position: relative;
+    z-index: 2;
+}
+
+.skill-logo-wrapper {
+    width: 44px;
+    height: 44px;
+    margin: 0 auto 16px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.4s cubic-bezier(0.215, 0.610, 0.355, 1);
+}
+
+.minimal-skill-icon {
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: #6b6257;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: stroke 0.3s ease;
+}
+
+.skill-box-name {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #4a4540;
+    margin: 0;
+    letter-spacing: -0.2px;
+    transition: color 0.3s ease;
+}
+
+.sunrise-glow-box:hover {
+    transform: translateY(-5px);
+    border-color: #c4b9a5;
+    box-shadow: 0 15px 35px rgba(138, 130, 121, 0.1);
+}
+
+.sunrise-glow-box:hover .sunrise-ambient-light {
+    transform: translate(-50%, -50%) scale(1.6);
+}
+
+.sunrise-glow-box:hover .skill-logo-wrapper {
+    transform: scale(1.08) translateY(-2px);
+}
+
+.sunrise-glow-box:hover .minimal-skill-icon {
+    stroke: #1a1816;
+}
+
+.sunrise-glow-box:hover .skill-box-name {
+    color: #1a1816;
+}
+
+/* ===== SKILLS SLIDE STYLING OVERRIDES ===== */
+#skills-slide {
+    background: #ecca86;
+}
+
+#skills-slide .cursive-section-title,
+#skills-slide .skills-mini-badge,
+#skills-slide .skill-box-name,
+#skills-slide .highlight-word {
+    color: #082052;
+}
+
+#skills-slide .reveal-line {
+    color: #44506e;
+}
+
+#skills-slide .highlight-word::after {
+    background: rgba(8,32,82,.15);
+}
+
+#skills-slide .sunrise-glow-box:hover {
+    background: #082052;
+    border-color: #082052;
+}
+
+#skills-slide .sunrise-glow-box:hover .skill-box-name {
+    color: #F8F0E5;
+}
+
+#skills-slide .sunrise-glow-box:hover .minimal-skill-icon {
+    stroke: #F8F0E5;
+}
+
+#skills-slide .cursive-section-title {
+    animation: skillsGlow 3s infinite;
+}
+
+@keyframes skillsGlow {
+    0%, 100% { text-shadow: 0 0 5px rgba(8,32,82,.15); }
+    50% { text-shadow: 0 0 20px rgba(8,32,82,.35); }
+}
+
+.slide-pagination {
+    position: absolute;
+    bottom: 30px;
+    right: 40px;
+    color: rgba(255,255,255,0.5);
+    font-size: 14px;
+    z-index: 3;
+}
+
+/* ==========================================================================
+   SLIDE 04: PROJECTS PREVIEW & EXPLORE HERO COMPONENT
+   ========================================================================== */
+#projects {
+    position: relative;
+    background: linear-gradient(135deg, #050b1a, #081a33, #02040a);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 80px 60px 80px 14%;
+    width: 100%;
+    min-height: 550px;
+    box-sizing: border-box;
+}
+
+.hero-split {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 50px;
+    width: 100%;
+    position: relative;
+    z-index: 3;
+    align-items: center;
+}
+
+.serif-main-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 5.4rem;
+    font-weight: 400;
+    color: #ffffff;
+    line-height: 0.95;
+    letter-spacing: -1.8px;
+    margin: 0;
+}
+
+.serif-italic {
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+}
+
+.cursive-sub-title {
+    font-family: 'Alex Brush', cursive;
+    font-size: 6rem;
+    color: #b9c6ff;
+    padding-left: 35px;
+}
+
+/* EXPLORE ACTION BUTTON STYLES */
+.capsule-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 32px;
+    background: #212842 !important;
+    color: #F0E7D5 !important;
+    border: 1px solid rgba(240, 231, 213, 0.3) !important;
+    border-radius: 50px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    letter-spacing: 1px;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    cursor: pointer;
+}
+
+.capsule-btn:hover {
+    background: #F0E7D5 !important;
+    color: #212842 !important;
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(240, 231, 213, 0.2);
+}
+
+/* ==========================================================================
+   SLIDE 05: INTERACTIVE PROJECTS REPOSITORY MODULE (GRID VIEW)
+   ========================================================================== */
+#projects-collection-slide {
+    width: 1100px;
+    max-width: 95%;
+    background-color: rgba(255, 255, 255, 0.6) !important;
+    border: 1px solid rgba(33, 40, 66, 0.08) !important;
+    border-radius: 40px;
+    padding: 80px 60px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(33, 40, 66, 0.03);
+    margin: 40px auto;
+}
+
+#projects-collection-slide .inner-frame {
+    position: absolute;
+    top: 25px;
+    bottom: 25px;
+    left: 25px;
+    right: 25px;
+    border: 1px solid rgba(33, 40, 66, 0.15) !important;
+    pointer-events: none;
+    z-index: 1;
+    border-radius: 40px;
+}
+
+#projects-collection-slide .container {
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    background: transparent !important;
+    position: relative;
+    z-index: 2;
+}
+
+#projects-collection-slide .tag {
+    position: absolute;
+    top: 45px;
+    left: 55px;
+    background: rgba(240, 231, 213, 0.95) !important;
+    backdrop-filter: blur(1px);
+    box-shadow: 0 1px 3px rgba(33, 40, 66, 0.05);
+    transform: rotate(-3deg);
+    padding: 5px 25px;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(33, 40, 66, 0.7) !important;
+    z-index: 2;
+}
+
+.filter-buttons {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 35px 0 40px 0;
+}
+
+.filter-buttons button {
+    padding: 10px 22px;
+    border-radius: 30px;
+    border: 1px solid rgba(33, 40, 66, 0.15) !important;
+    cursor: pointer;
+    background: #F0E7D5 !important;
+    color: #212842 !important;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.filter-buttons button:hover, 
+.filter-buttons button.active {
+    background: #212842 !important;
+    color: #F0E7D5 !important;
+    border-color: #212842 !important;
+    transform: translateY(-2px);
+}
+
+/* DYNAMIC INTERACTIVE FILTER GRID LOGIC */
+.projects {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 30px;
+    margin-bottom: 20px;
+}
+
+/* Smooth filtering transition engine classes */
+.card.hide-card {
+    display: none !important;
+}
+
+.card.show-card {
+    display: flex !important;
+    animation: cardEntrance 0.4s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
+}
+
+@keyframes cardEntrance {
+    from { opacity: 0; transform: translateY(15px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.card {
+    position: relative;
+    height: 380px;
+    background: #F0E7D5 !important; 
+    border: 1px solid rgba(33, 40, 66, 0.12) !important;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(33, 40, 66, 0.02);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    transition: all 0.45s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.card img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+    transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.card:hover img {
+    transform: scale(1.08);
+}
+
+.content {
+    position: relative;
+    z-index: 2;
+    padding: 24px;
+    width: 100%;
+    box-sizing: border-box;
+    background: linear-gradient(to top, rgba(240, 231, 213, 0.98) 0%, rgba(240, 231, 213, 0.92) 65%, rgba(240, 231, 213, 0.0) 100%);
+    transform: translateY(60px);
+    transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.card:hover .content {
+    transform: translateY(0);
+}
+
+.content h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: #212842 !important;
+    margin: 0 0 6px 0;
+    font-weight: 600;
+}
+
+.content p {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.88rem;
+    color: rgba(33, 40, 66, 0.85) !important;
+    line-height: 1.4;
+    margin: 0 0 20px 0;
+}
+
+.buttons {
+    display: flex;
+    gap: 12px;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.card:hover .buttons {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.btn {
+    padding: 11px 18px;
+    border-radius: 16px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.btn.live {
+    background: #212842 !important;
+    color: #F0E7D5 !important;
+    border: 1px solid #212842 !important;
+}
+
+.btn.code {
+    border: 1px solid #212842 !important;
+    color: #212842 !important;
+    background: transparent !important;
+}
+
+.card:hover {
+    border-color: #212842 !important;
+    box-shadow: 0 15px 35px rgba(33, 40, 66, 0.12) !important;
+}
+
+/* ==========================================================================
+   CONTACT MODULE: DOUBLE FRAME, SPACING & CREAM INPUTS
+   ========================================================================== */
+.contact-page {
+    background-color: rgba(255, 255, 255, 0.6) !important; 
+    border: 1px solid rgba(33, 40, 66, 0.08) !important;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(33, 40, 66, 0.03);
+    overflow: hidden;
+    padding: 80px 60px;
+    border-radius: 40px;
+    margin: 40px auto;
+}
+
+.contact-page .inner-frame {
+    position: absolute;
+    top: 25px;
+    bottom: 25px;
+    left: 25px;
+    right: 25px;
+    border: 1px solid rgba(33, 40, 66, 0.15) !important;
+    pointer-events: none;
+    z-index: 1;
+    border-radius: 40px;
+}
+
+.contact-page .tag {
+    position: absolute;
+    top: 45px;
+    left: 55px;
+    background: rgba(240, 231, 213, 0.95) !important;
+    backdrop-filter: blur(1px);
+    box-shadow: 0 1px 3px rgba(33, 40, 66, 0.05);
+    transform: rotate(-3deg);
+    padding: 5px 25px;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(33, 40, 66, 0.7) !important;
+    z-index: 2;
+}
+
+.contact-container {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 65px;
+    margin-top: 40px;
+    position: relative;
+    z-index: 2;
+}
+
+.contact-details-panel .title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 75px;
+    font-weight: 400;
+    color: #212842 !important;
+    line-height: 1;
+}
+
+.contact-details-panel .text {
+    margin-top: 22px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    line-height: 1.75;
+    color: rgba(33, 40, 66, 0.85) !important;
+    max-width: 440px;
+}
+
+.info-item {
+    margin-bottom: 16px;
+    padding: 12px 20px;
+    background-color: rgba(255, 255, 255, 0.8) !important;
+    border: 1px solid rgba(33, 40, 66, 0.15) !important;
+    border-radius: 20px;
+    max-width: 400px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    color: #212842 !important;
+    font-family: 'Montserrat', sans-serif;
+    transition: all 0.3s ease;
+}
+
+.info-item:hover {
+    background-color: #212842 !important;
+    color: #F0E7D5 !important;
+    transform: translateX(10px);
+}
+
+.contact-form-panel form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.contact-form-panel input, 
+.contact-form-panel textarea {
+    width: 100%;
+    padding: 18px 22px;
+    border: 1px solid rgba(33, 40, 66, 0.15) !important;
+    border-radius: 14px;
+    background: #F0E7D5 !important;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    color: #212842 !important;
+    outline: none;
+    transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.contact-form-panel input:focus, 
+.contact-form-panel textarea:focus {
+    border-color: #212842 !important;
+    background: #ffffff !important;
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(33, 40, 66, 0.08) !important;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 18px;
+    border: 1px solid #212842 !important;
+    border-radius: 14px;
+    background: #212842 !important;
+    color: #F0E7D5 !important;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.submit-btn:hover {
+    background: #ffffff !important;
+    color: #212842 !important;
+    transform: translateY(-4px);
+}
+
+.footer {
+    margin-top: 65px;
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 50px;
+    font-style: italic;
+    color: rgba(33, 40, 66, 0.6) !important;
+}
+
+/* ==========================================================================
+   RESPONSIVE MEDIA MATRIX BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 1024px) {
+    .projects { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 950px) {
+    #projects, #projects-collection-slide, .contact-page { padding: 55px 30px; }
+    .hero-split { grid-template-columns: 1fr; gap: 30px; }
+    .projects-collection-hero-slide { padding-left: 6% !important; }
+    .serif-main-title { font-size: 3.8rem; }
+    .cursive-sub-title { font-size: 4.2rem; }
+    .contact-container { grid-template-columns: 1fr; gap: 45px; }
+    .contact-details-panel .title { font-size: 55px; }
+}
+
+@media (max-width: 680px) {
+    .projects { grid-template-columns: 1fr; }
+}
+/* Badge Tag / Washi Tape Element */
+.contact-page .tag {
+    position: absolute;
+    top: 45px;
+    left: 55px;
+    background: rgba(240, 231, 213, 0.95) !important; /* Pristine Vanilla Cream */
+    backdrop-filter: blur(1px);
+    box-shadow: 0 1px 3px rgba(33, 40, 66, 0.05);
+    transform: rotate(-3deg);
+    padding: 5px 25px;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(33, 40, 66, 0.7) !important;
+    z-index: 2;
+    transition: 0.3s ease;
+}
+
+/* Layout Structural Grid */
+.contact-container {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 65px;
+    margin-top: 40px;
+    position: relative;
+    z-index: 2;
+}
+
+/* Left Panel Content Style */
+.contact-details-panel .title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 75px;
+    font-weight: 400;
+    color: #212842 !important; /* Midnight Indigo */
+    line-height: 1;
+}
+
+.contact-details-panel .text {
+    margin-top: 22px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    line-height: 1.75;
+    color: rgba(33, 40, 66, 0.85) !important;
+    max-width: 440px;
+}
+
+.contact-details-panel .info {
+    margin-top: 35px;
+    border-top: 1px dashed rgba(33, 40, 66, 0.2) !important;
+    padding-top: 25px;
+}
+
+.info-item {
+    margin-bottom: 16px;
+    padding: 12px 20px;
+    background-color: rgba(255, 255, 255, 0.8) !important;
+    border: 1px solid rgba(33, 40, 66, 0.15) !important;
+    border-radius: 20px;
+    max-width: 400px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    color: #212842 !important;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.info-item span {
+    font-weight: 600;
+}
+
+.info-item:hover {
+    background-color: #212842 !important;
+    color: #F0E7D5 !important;
+    transform: translateX(10px);
+}
+
+/* ==========================================================================
+   FORM CONTROLS & COMPONENT SPACING (THE CORE UPDATE)
+   ========================================================================== */
+
+/* Form Wrapper Layout Grid Gap */
+.contact-form-panel form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px; /* Har input group aur field ke darmiyan exact breathable space */
+}
+
+.input-group {
+    position: relative;
+    width: 100%;
+}
+
+/* Soft Vanilla Cream Input Fields */
+.contact-form-panel input, 
+.contact-form-panel textarea {
+    width: 100%;
+    padding: 18px 22px;
+    border: 1px solid rgba(33, 40, 66, 0.15) !important;
+    border-radius: 14px;
+    background: #F0E7D5 !important; /* Soft Cream tone inside inputs */
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    color: #212842 !important;
+    outline: none;
+    transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Interactive Hover & Focus Scale Flip Logic */
+.contact-form-panel input:focus, 
+.contact-form-panel textarea:focus {
+    border-color: #212842 !important;
+    background: #ffffff !important; /* Click karne par clean elegant transition */
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(33, 40, 66, 0.08) !important;
+}
+
+.contact-form-panel input:hover, 
+.contact-form-panel textarea:hover {
+    border-color: rgba(33, 40, 66, 0.4) !important;
+}
+
+.contact-form-panel textarea {
+    resize: none;
+}
+
+/* Call-To-Action Control Submit Button */
+.submit-btn {
+    width: 100%;
+    padding: 18px;
+    border: 1px solid #212842 !important;
+    border-radius: 14px;
+    background: #212842 !important; /* Midnight Indigo Base */
+    color: #F0E7D5 !important; /* Vanilla Cream Text */
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    margin-top: 5px;
+}
+
+.submit-btn:hover {
+    background: #ffffff !important;
+    color: #212842 !important;
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(33, 40, 66, 0.12);
+}
+
+/* Premium Signature Segment Footer */
+.footer {
+    margin-top: 65px;
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 50px;
+    font-style: italic;
+    color: rgba(33, 40, 66, 0.6) !important;
+    position: relative;
+    z-index: 2;
+}
+
+/* Responsive Media Modifiers */
+@media (max-width: 950px) {
+    .contact-page {
+        padding: 55px 30px;
+    }
+    .contact-container {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+    .contact-details-panel .title { font-size: 55px; }
+    .footer { font-size: 36px; }
+    .contact-page .tag { top: 35px; left: 35px; }
+    .contact-page .inner-frame { top: 15px; bottom: 15px; left: 15px; right: 15px; }
+}
+    </style>
+</head>
+<body>
+
+    <div class="portfolio-canvas">
+        <nav class="ink-nav">
+    <div class="brand">Portfolio</div>
+
+    <div class="menu">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<div class="ink"></div>
+
+<script>
+const links = document.querySelectorAll(".menu a");
+const ink = document.querySelector(".ink ")
+
+links.forEach(link => {
+    link.addEventListener("click", (e) => {
+
+        ink.style.left = e.clientX + "px";
+        ink.style.top = e.clientY + "px";
+
+        ink.animate([
+            { transform: "scale(0)", opacity: 0.5 },
+            { transform: "scale(60)", opacity: 0 }
+        ], {
+            duration: 600,
+            easing: "ease-out"
+        });
+
+    });
+});
+</script>
+
+
+        <!-- FIRST PAGE: HERO INITIALIZATION -->
+       <section class="presentation-slide hero-slide">
+            <div class="inner-frame"></div>
+            
+            <!-- Condition Check: Changed from Presentation to Portfolio -->
+            <div class="washi-tape" style="top: 12px; left: 40px;">Portfolio</div>
+            <div class="floral-accent" style="top: 40px; left: 30px;">&yopf;</div>
+
+            <div class="hero-split">
+                <div class="hero-img-container">
+                    <!-- Placeholder premium aesthetic code/workspace image -->
+                    <img src="hero.jpg">
+                    <div class="floating-badge badge1">✦ Creative</div>
+<div class="floating-badge badge2">⚡ Developer</div>
+<div class="floating-badge badge3">🎨 Designer</div>
+<div class="floating-badge badge4">🚀 Dream Big</div>
+                </div>
+                
+                <div class="hero-typography">
+                    <!-- Personalized Bold Title with Adjective -->
+                    <h1 class="main-title">
+                        Ayesha <span class="serif-italic">The Architect</span>
+                    </h1>
+                    
+                    <!-- Typewriter Intro Container -->
+                    <div class="typewriter-box">
+                        <span class="typewriter-text" id="typewriter"></span>
+                    </div>
+                    
+                    <a href="#" class="capsule-btn">Ayesha — Web Developer</a>
+                </div>
+            </div>
+            
+
+        
+        </section>
+
+    </div>
+
+  
+    <script>
+        const text = "Driven By Creativity, Powered By Code .Passionate about crafting modern digital experiences through clean code, creative design, and innovative solutions";
+        let index = 0;
+        const speed = 50; // Speed in milliseconds per character
+
+        function typeWriter() {
+            if (index < text.length) {
+                document.getElementById("typewriter").innerHTML += text.charAt(index);
+                index++;
+                setTimeout(typeWriter, speed);
+            }
+        }
+
+        // Trigger typewriter on window load
+        window.onload = typeWriter;
+    </script>
+   <!-- SLIDE 02: ABOUT ME, EDUCATION & SKILLS MODULE -->
+        <section id="about" class="presentation-slide">
+            <div class="inner-frame"></div>
+            
+            <div class="washi-tape" style="top: 15px; right: 80px; transform: rotate(2deg);">About Me</div>
+
+            <div class="about-split-layout">
+                <!-- Left Column: Professional Summary, Bio & Contact Info -->
+                <div class="about-typography">
+                    <!-- Calligraphy Heading from The Architect -->
+                    <h2 class="cursive-section-title">About Me</h2>
+                    <marquee behavior="scroll" direction="left" scrollamount="6">
+✨ Frontend Developer • Creative Thinker • UI Designer • Passionate Learner • Building Modern Experiences ✨
+</marquee>
+                    
+                    <!-- Updated Professional Summary Paragraph -->
+                    <p class="professional-summary-para">
+                        Driven student and frontend web developer with growing expertise in building responsive, high-performance web solutions. Passionate about learning cutting-edge front-end technologies to solve design challenges and create user-friendly digital experiences.
+                    </p>
+
+                    <!-- Interactive Animated List with Your Real Info -->
+                    <ul class="animated-profile-bullets">
+                        <li><strong>Name :</strong> Ayesha</li>
+                        <li><strong>Role :</strong> Student & Frontend Developer</li>
+                        <li><strong>City :</strong> Karachi, Pakistan</li>
+                        <li><strong>Languages :</strong> English, Urdu</li>
+                        <li><strong>Email :</strong> your.email@example.com</li>
+                        <li><strong>LinkedIn :</strong> linkedin.com/in/ayesha-dev</li>
+                    </ul>
+
+                    <!-- Clean Skills Area Without Percentages -->
+                    <div class="skills-clean-area">
+                        <h4 class="skills-block-title">Technical Skills</h4>
+                        <div class="skills-tag-cloud">
+                            <span class="skill-tag">Web Development</span>
+                            <span class="skill-tag">HTML & CSS</span>
+                            <span class="skill-tag">UI/UX Layout Design</span>
+                            <span class="skill-tag">Responsive Design</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Arch Frame + Custom Set Education Track -->
+                <div class="right-visual-stack">
+                    
+                    <!-- Perfect Vintage Arch Frame -->
+                    <div class="photo-frame-wrapper">
+                        <div class="aesthetic-arch-container">
+                            <div class="arch-line-shadow"></div>
+                            <div class="aesthetic-arch-frame">
+                                <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=600&q=80" alt="Ayesha Creative Workspace">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Track Wrapper containing Education Timeline -->
+                    <div class="professional-track-wrapper">
+                        
+                        <!-- EDUCATION SECTION (Updated to your real info) -->
+                        <div class="education-timeline-block">
+                            <h3 class="track-main-title">Education</h3>
+                            <div class="timeline-container">
+                                <div class="timeline-vertical-line"></div>
+                                
+                                <!-- Current Education -->
+                                <div class="timeline-item">
+                                    <div class="timeline-node-dot"></div>
+                                    <div class="timeline-content">
+                                        <h4 class="track-entry-title">Intermediate (Pre-Engineering / Science)</h4>
+                                        <span class="track-meta-date">2025 - In Progress</span>
+                                        <p class="track-description">Currently pursuing intermediate education in Karachi while dedicatedly managing frontend engineering modules and practical programming logic.</p>
+                                    </div>
+                                </div>
+
+                                <!-- Past Schooling -->
+                                <div class="timeline-item">
+                                    <div class="timeline-node-dot"></div>
+                                    <div class="timeline-content">
+                                        <h4 class="track-entry-title">Matriculation in Computer Science</h4>
+                                        <span class="track-meta-date">Graduated 2025</span>
+                                        <p class="track-description">Completed high school curriculum with a core foundational focus on computer studies, algorithm design, and math essentials.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div> <!-- End of professional track wrapper -->
+
+                </div>
+            </div>
+
+            <div class="slide-pagination">02/10</div>
+        </section>
+        <!-- SLIDE 03: TECHNICAL SKILLS (Interactive Text Reveal & Ambient Sunrise Grid) -->
+        <section id="skills-slide" class="presentation-slide">
+            <div class="inner-frame"></div>
+            
+            <div class="washi-tape" style="top: 20px; left: 50px; transform: rotate(-3deg);">My Expertise</div>
+
+            <div class="skills-page-layout">
+                <!-- Left Side: Interactive Editorial Typography & Praise Text -->
+                <div class="skills-intro-column">
+                    <span class="skills-mini-badge">[ Core Framework Modules ]</span>
+                    <h2 class="cursive-section-title">My Skills</h2>
+                    <div class="header-line" style="margin-bottom: 25px;"></div>
+                    
+                    <!-- SURPRISING ELEMENT: Interactive Highlighting Words Text -->
+                    <div class="interactive-reveal-text">
+                        <p class="reveal-line">An exceptional blend of <span class="highlight-word">digital artistry</span> and logical structure.</p>
+                        <p class="reveal-line">My toolkit is fueled by an intense passion for building <span class="highlight-word">ultra-clean architectures</span> and pixel-perfect fluid layouts.</p>
+                        <p class="reveal-line">From raw data structures to fully custom responsive ecosystems, every asset is engineered to merge <span class="highlight-word">flawless functionality</span> with cinematic user experience design principles.</p>
+                    </div>
+                </div>
+
+                <!-- Right Side: Aesthetic Sunrise Glow Boxes Grid -->
+                <div class="skills-interactive-grid">
+                    
+                    <!-- HTML Box -->
+                    <div class="sunrise-glow-box">
+                        <div class="sunrise-ambient-light"></div>
+                        <div class="skill-box-content">
+                            <div class="skill-logo-wrapper">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="minimal-skill-icon"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                            </div>
+                            <h4 class="skill-box-name">HTML5</h4>
+                        </div>
+                    </div>
+
+                    <!-- CSS Box -->
+                    <div class="sunrise-glow-box">
+                        <div class="sunrise-ambient-light"></div>
+                        <div class="skill-box-content">
+                            <div class="skill-logo-wrapper">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="minimal-skill-icon"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-4 6h-4v2h4v2h-4v2h4v2H9V7h6v2z"/></svg>
+                            </div>
+                            <h4 class="skill-box-name">CSS3</h4>
+                        </div>
+                    </div>
+
+                    <!-- JavaScript Box -->
+                    <div class="sunrise-glow-box">
+                        <div class="sunrise-ambient-light"></div>
+                        <div class="skill-box-content">
+                            <div class="skill-logo-wrapper">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="minimal-skill-icon"><path d="M3 3v18h18V3H3zm14.5 13.5c-.8 1.1-2.2 1.5-3.5 1.5-2.2 0-3.5-1.2-3.5-3.5h2c0 1.1.5 1.5 1.5 1.5.8 0 1.5-.3 1.5-1.2 0-2-3.5-1.2-3.5-4.3 0-1.5 1-3 3.5-3 2 0 3 1.1 3.2 2.5h-2c-.2-.7-.6-1-1.2-1-.6 0-1.2.3-1.2.9 0 1.7 3.5 1 3.5 4.1 0 1.3-.8 2.3-1.5 3z"/></svg>
+                            </div>
+                            <h4 class="skill-box-name">JavaScript</h4>
+                        </div>
+                    </div>
+
+                    <!-- Bootstrap Box -->
+                    <div class="sunrise-glow-box">
+                        <div class="sunrise-ambient-light"></div>
+                        <div class="skill-box-content">
+                            <div class="skill-logo-wrapper">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="minimal-skill-icon"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/></svg>
+                            </div>
+                            <h4 class="skill-box-name">Bootstrap</h4>
+                        </div>
+                    </div>
+
+                    <!-- PHP Box -->
+                    <div class="sunrise-glow-box">
+                        <div class="sunrise-ambient-light"></div>
+                        <div class="skill-box-content">
+                            <div class="skill-logo-wrapper">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="minimal-skill-icon"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                            </div>
+                            <h4 class="skill-box-name">PHP Core</h4>
+                        </div>
+                    </div>
+
+                    <!-- UI/UX Box -->
+                    <div class="sunrise-glow-box">
+                        <div class="sunrise-ambient-light"></div>
+                        <div class="skill-box-content">
+                            <div class="skill-logo-wrapper">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="minimal-skill-icon"><path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm-1-11v4h2v-4h3V9h-3V6h-2v3H8v2h3z"/></svg>
+                            </div>
+                            <h4 class="skill-box-name">UI/UX Layout</h4>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="slide-pagination">03/10</div>
+        </section>
+     <!-- collection -->
+     
+        <section class="presentation-slide projects-collection-hero-slide" id="projects">
+            <div class="inner-frame"></div>
+            
+            <div class="washi-tape" style="top: 15px; left: 60px; transform: rotate(-1deg);">Curated Works</div>
+            <div class="floral-accent" style="bottom: 40px; right: 50px; opacity: 0.25;">&yopf;</div>
+
+            <div class="hero-split">
+                <div class="hero-typography">
+                    <span class="skills-mini-badge">[ Showcase Portfolio ]</span>
+                    <h1 class="main-title" style="font-size: 3.5rem; margin-top: 15px;">
+                        My Projects <span class="serif-italic">Collection</span>
+                    </h1>
+                    <div class="header-line" style="margin: 20px 0;"></div>
+                    <p class="professional-summary-para" style="font-size: 1.05rem; line-height: 1.7;">
+                        A detailed digital gallery showcasing responsive web architecture, core structural coding algorithms, interactive UI modules, and dynamic database engines built to deliver flawless functionality.
+                    </p>
+                    <a href="#projects-collection-slide" class="capsule-btn" style="margin-top: 20px;">Explore Grid View &rarr;</a>
+                </div>
+
+                <div class="hero-img-container visual-collection-stack" style="display: flex; gap: 15px; align-items: center;">
+                    <div class="collection-img-frame" style="flex: 1; height: 80%; overflow: hidden; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.15);">
+                        <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=600&auto=format&fit=crop&q=80" alt="Web Project Context Layout" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="collection-img-frame" style="flex: 1; height: 95%; overflow: hidden; border-radius: 8px; box-shadow: 0 15px 35px rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.1);">
+                        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&auto=format&fit=crop&q=80" alt="Development Code Interface" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide-pagination">04/10</div>
+        </section>
+
+        <section class="projects-section" id="projects-collection-slide" style="padding-top: 60px;">
+            <div class="inner-frame"></div> 
+            <div class="tag">PORTFOLIO DEPLOYMENTS</div>
+
+            <div class="container">
+                <div class="header" style="text-align: center; margin-bottom: 30px;">
+                    <h2 class="cursive-section-title" style="font-size: 2.8rem; margin-bottom: 10px;">Project Repository</h2>
+                    <div class="header-line" style="margin: 0 auto 20px auto;"></div>
+                </div>
+
+                <div class="filter-buttons">
+                    <button onclick="filterProjects('all')" class="active">All</button>
+                    <button onclick="filterProjects('web')">Websites</button>
+                    <button onclick="filterProjects('js')">JavaScript (8)</button>
+                    <button onclick="filterProjects('uiux')">Mockups</button>
+                    <button onclick="filterProjects('php')">PHP</button>
+                </div>
+
+                <div class="projects">
+                    <div class="card js animate-card">
+                        <img src="https://images.unsplash.com/photo-1618477388954-7852f32655ec?w=600&auto=format&fit=crop&q=80" alt="JS Project">
+                        <div class="content">
+                            <h3>Advanced Task Manager</h3>
+                            <p>Dynamic engine with state mutations, drag-drop, and filtering.</p>
+                            <div class="buttons">
+                                <a class="btn live">Open App</a>
+                                <a class="btn code">Source</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card js animate-card">
+                        <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=600&auto=format&fit=crop&q=80" alt="JS Project">
+                        <div class="content">
+                            <h3>Expense & Budget Engine</h3>
+                            <p>Real-time calculation charts built with native JS logic and LocalStorage.</p>
+                            <div class="buttons">
+                                <a class="btn live">Open App</a>
+                                <a class="btn code">Source</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card js animate-card">
+                        <img src="https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?w=600&auto=format&fit=crop&q=80" alt="JS Project">
+                        <div class="content">
+                            <h3>Weather Forecasting Hub</h3>
+                            <p>Asynchronous API engine processing weather metrics globally.</p>
+                            <div class="buttons">
+                                <a class="btn live">Open App</a>
+                                <a class="btn code">Source</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card js animate-card">
+                        <img src="https://images.unsplash.com/photo-1606326608606-aa0b62935f2b?w=600&auto=format&fit=crop&q=80" alt="JS Project">
+                        <div class="content">
+                            <h3>Interactive Quiz App</h3>
+                            <p>Score computation matrix with timed question routing system.</p>
+                            <div class="buttons">
+                                <a class="btn live">Open App</a>
+                                <a class="btn code">Source</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card js animate-card">
+                        <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=600&auto=format&fit=crop&q=80" alt="JS Project">
+                        <div class="content">
+                            <h3>Audio Streaming Player</h3>
+                            <p>Custom HTML5 Audio API wrappers with live progress controller bar.</p>
+                            <div class="buttons">
+                                <a class="btn live">Open App</a>
+                                <a class="btn code">Source</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card js animate-card">
+                        <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=600&auto=format&fit=crop&q=80" alt="JS Project">
+                        <div class="content">
+                            <h3>Dynamic Recipe Finder</h3>
+                            <p>Instant query filter system connected with global recipe data APIs.</p>
+                            <div class="buttons">
+                                <a class="btn live">Open App</a>
+                                <a class="btn code">Source</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card js animate-card">
+                        <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=600&auto=format&fit=crop&q=80" alt="JS Project">
+                        <div class="content">
+                            <h3>Typing Speed Monitor</h3>
+                            <p>Real-time calculation engine tracking words per minute (WPM) accuracy.</p>
+                            <div class="buttons">
+                                <a class="btn live">Open App</a>
+                                <a class="btn code">Source</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card js animate-card">
+                        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=600&auto=format&fit=crop&q=80" alt="JS Project">
+                        <div class="content">
+                            <h3>Cinematic Search Engine</h3>
+                            <p>Lazy loading query interface fetching media descriptions instantly.</p>
+                            <div class="buttons">
+                                <a class="btn live">Open App</a>
+                                <a class="btn code">Source</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card web animate-card">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&auto=format&fit=crop&q=80" alt="Corporate Website">
+                        <div class="content">
+                            <h3>Corporate Website</h3>
+                            <p>Premium business platform with high-end premium typography.</p>
+                            <div class="buttons">
+                                <a class="btn live">Live Link</a>
+                                <a class="btn code">Code</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card web animate-card">
+                        <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=600&auto=format&fit=crop&q=80" alt="Agency Portfolio">
+                        <div class="content">
+                            <h3>Agency Portfolio</h3>
+                            <p>Minimalist interactive agency portfolio presentation view.</p>
+                            <div class="buttons">
+                                <a class="btn live">Live Link</a>
+                                <a class="btn code">Code</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card web animate-card">
+                        <img src="https://images.unsplash.com/photo-1522542550221-31fd19575a2d?w=600&auto=format&fit=crop&q=80" alt="E-Commerce Hub">
+                        <div class="content">
+                            <h3>E-Commerce Store</h3>
+                            <p>Modern online boutique catalog template frontend structure.</p>
+                            <div class="buttons">
+                                <a class="btn live">Live Link</a>
+                                <a class="btn code">Code</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card uiux animate-card">
+                        <img src="https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?w=600&auto=format&fit=crop&q=80" alt="Fintech UI Mockup">
+                        <div class="content">
+                            <h3>Fintech App Mockup</h3>
+                            <p>High-fidelity UI screens designed on Figma infinite canvas.</p>
+                            <div class="buttons">
+                                <a class="btn live">Figma Canvas</a>
+                                <a class="btn code">Mockup Case</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card uiux animate-card">
+                        <img src="https://images.unsplash.com/photo-1541462608141-ad4979e408c9?w=600&auto=format&fit=crop&q=80" alt="SaaS Product Interface">
+                        <div class="content">
+                            <h3>SaaS Product UI</h3>
+                            <p>Conceptual interface wireframing and flow user architecture.</p>
+                            <div class="buttons">
+                                <a class="btn live">Figma Canvas</a>
+                                <a class="btn code">Mockup Case</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card php animate-card">
+                        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&auto=format&fit=crop&q=80" alt="PHP Portal">
+                        <div class="content">
+                            <h3>Secure Custom CMS</h3>
+                            <p>PHP backend engine running complex SQL relational databases.</p>
+                            <div class="buttons">
+                                <a class="btn live">Live Panel</a>
+                                <a class="btn code">Backend Code</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card php animate-card">
+                        <img src="https://images.unsplash.com/photo-1566837945700-30057527ade0?w=600&auto=format&fit=crop&q=80" alt="PHP Portal 2">
+                        <div class="content">
+                            <h3>E-Portal Portal System</h3>
+                            <p>Modular dynamic inventory router built using raw PHP core framework.</p>
+                            <div class="buttons">
+                                <a class="btn live">Live Panel</a>
+                                <a class="btn code">Backend Code</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="slide-pagination">05 / 10</div>
+            </div>
+        </section>
+
+<div class="contact-page">
+    <div class="tag">GET IN TOUCH</div>
+
+    <div class="contact-container">
+        <div class="contact-details-panel">
+            <div class="title">Let's Connect</div>
+            <p class="text">
+                Every great idea starts with a conversation. Feel free to reach out for collaborations, projects or opportunities.
+            </p>
+
+            <div class="info">
+                <div class="info-item"><span>Email:</span> yourmail@gmail.com</div>
+                <div class="info-item"><span>Phone:</span> +92 xxx</div>
+                <div class="info-item"><span>Location:</span> Pakistan</div>
+            </div>
+        </div>
+
+        <div class="contact-form-panel">
+            <form>
+                <div class="input-group">
+                    <input type="text" placeholder="Your Name" required>
+                </div>
+                <div class="input-group">
+                    <input type="email" placeholder="Your Email" required>
+                </div>
+                <div class="input-group">
+                    <input type="text" placeholder="Subject" required>
+                </div>
+                <div class="input-group">
+                    <textarea placeholder="Message" rows="4" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">
+                    <span>SEND MESSAGE</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="footer">
+        Thank You For Visiting
+    </div>
+</div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MODA | Premium Apparel</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400&display=swap');
+
+body { font-family: 'Lato', sans-serif; margin: 0; color: #333; background-color: #fcfcfc; }
+h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+/* Header */
+.header { display: flex; justify-content: space-between; padding: 40px 10%; align-items: center; }
+.logo { font-size: 32px; font-weight: 700; letter-spacing: 2px; }
+nav a { margin-left: 30px; text-decoration: none; color: #333; text-transform: uppercase; font-size: 12px; }
+
+/* Hero */
+.hero img { width: 100%; height: 500px; object-fit: cover; }
+
+/* Sections */
+.section { display: flex; padding: 80px 10%; gap: 60px; align-items: center; }
+.reverse { flex-direction: row-reverse; }
+.text { flex: 1; }
+.text p { font-size: 1.1rem; line-height: 1.8; color: #555; }
+.image img { width: 100%; max-width: 450px; height: 350px; object-fit: cover; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+
+/* Contact */
+.contact-form { padding: 80px 10%; background: #f4f4f4; text-align: center; }
+.contact-form input, .contact-form textarea { width: 100%; max-width: 600px; padding: 15px; margin: 10px 0; border: 1px solid #ddd; display: block; margin-left: auto; margin-right: auto; }
+.contact-form button { padding: 15px 40px; background: #1a1a1a; color: #fff; border: none; cursor: pointer; }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .section { flex-direction: column; text-align: center; padding: 40px 5%; }
+    .reverse { flex-direction: column; }
+    .header { flex-direction: column; gap: 20px; }
+}
+</style>
+<body>
+
+    <header class="header">
+        <div class="logo">MODA</div>
+        <nav>
+            <a href="#about">About</a>
+            <a href="#collection">Collection</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8" alt="Fashion Hero">
+    </section>
+
+    <section id="about" class="section">
+        <div class="text">
+            <h2>The Art of Craft</h2>
+            <p>Our passion for fashion stems from a deep-rooted tradition of excellence. Established in 2026, we believe that every garment tells a story. From the selection of the finest sustainable fabrics to the intricate hand-stitching of every seam, our process is a labor of love.</p>
+            <p>We invite you to experience a new era of style, where comfort meets contemporary elegance, crafted specifically for the modern individual who values both aesthetics and conscience.</p>
+        </div>
+        <div class="image">
+            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d" alt="Fashion Detail">
+        </div>
+    </section>
+
+    <section id="collection" class="section reverse">
+        <div class="text">
+            <h2>The Essentials</h2>
+            <h3>Signature Linen Shirt</h3>
+            <p>Breathable, organic linen sourced from Northern Italy, featuring a relaxed fit for all-day comfort. Available in Earth tones.</p>
+            <h3>Silk Evening Gown</h3>
+            <p>Hand-crafted evening wear with delicate embroidery and flowing silhouettes for that perfect night out.</p>
+        </div>
+        <div class="image">
+            <img src="https://images.unsplash.com/photo-1529720317453-c8da503f2051" alt="Clothes">
+        </div>
+    </section>
+
+    <section id="contact" class="contact-form">
+        <h2>Contact Us</h2>
+        <input type="text" placeholder="Your Name">
+        <input type="email" placeholder="Your Email">
+        <textarea placeholder="Your Message" rows="5"></textarea>
+        <button type="submit">SEND MESSAGE</button>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2026 MODA Fashion. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

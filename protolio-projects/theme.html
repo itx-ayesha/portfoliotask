@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Light & Dark Theme</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#ffffff;
+    color:#000000;
+    transition:0.4s ease;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* Dark Theme */
+body.dark{
+    background:#121212;
+    color:#ffffff;
+}
+
+/* Theme Button */
+#theme-btn{
+    position:fixed;
+    top:20px;
+    right:20px;
+
+    width:55px;
+    height:55px;
+
+    border:none;
+    border-radius:50%;
+
+    background:#333;
+    color:#fff;
+
+    font-size:24px;
+    cursor:pointer;
+
+    transition:0.3s ease;
+}
+
+#theme-btn:hover{
+    transform:scale(1.1);
+}
+
+/* Demo Content */
+.container{
+    text-align:center;
+}
+
+.container h1{
+    font-size:3rem;
+    margin-bottom:15px;
+}
+
+.container p{
+    font-size:1.1rem;
+    max-width:500px;
+    line-height:1.7;
+}
+</style>
+</head>
+<body>
+
+<button id="theme-btn">🌙</button>
+
+<div class="container">
+    <h1>Hello World</h1>
+    <p>
+        Click the moon icon to switch between Light and Dark themes.
+    </p>
+</div>
+
+<script>
+const btn = document.getElementById("theme-btn");
+
+btn.addEventListener("click", () => {
+
+    document.body.classList.toggle("dark");
+
+    if(document.body.classList.contains("dark")){
+        btn.innerHTML = "☀️";
+    }else{
+        btn.innerHTML = "🌙";
+    }
+
+});
+</script>
+
+</body>
+</html>

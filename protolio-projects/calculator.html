@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculator</title>
+<style>
+  /* ==========================================================================
+   EXACT SAME STYLE - JUST COMPACT SIZE
+   ========================================================================== */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#0f172a,#1e293b);
+  font-family:Arial, sans-serif;
+}
+
+.calculator{
+  width: 310px;         /* 380px se chota karke 310px kiya */
+  padding: 16px;        /* Padding tight ki balance ke liye */
+  border-radius:22px;
+  background:white;
+  box-shadow:0 10px 25px rgba(0,0,0,0.4);
+}
+
+#display{
+  width:100%;
+  height: 60px;         /* 80px se chota karke 60px kiya */
+  border:2px solid #111827;
+  border-radius:12px;
+  margin-bottom: 12px;  /* Margin thoda kam kiya */
+  padding:12px;
+  font-size: 26px;      /* Font 34px se 26px kiya taaki screen par set aaye */
+  text-align:right;
+  background:#f1f5f9;
+  color:#111827;
+  outline:none;
+}
+
+.buttons{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  grid-auto-rows: 52px; /* Row height 70px se chota karke 52px ki */
+  gap: 8px;             /* Gap 12px se 8px kiya */
+}
+
+button{
+  border:2px solid #111827;
+  border-radius:14px;
+  font-size: 19px;      /* Font 24px se 19px kiya */
+  cursor:pointer;
+  background:#cbd5e1;
+  color:#111827;
+  transition:0.2s ease;
+}
+
+button:hover{
+  transform:scale(1.05);
+  background:#94a3b8;
+  color:white;
+}
+
+.operator{
+  background:#60a5fa;
+  color:white;
+}
+
+.operator:hover{
+  background:#3b82f6;
+}
+
+.clear{
+  background:#f87171;
+  color:white;
+}
+
+.clear:hover{
+  background:#e24141;
+}
+
+.del{
+  background:#fbbf24;
+  color:white;
+}
+
+.del:hover{
+  background:#f59e0b;
+}
+
+.equal{
+  background:#34d399;
+  color:white;
+  grid-column:4 / 5;
+  grid-row:4 / 6;
+  height:100%;
+}
+
+.equal:hover{
+  background:#10b981;
+}
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+
+  <input type="text" id="display" disabled>
+
+  <div class="buttons">
+
+    <!-- ROW 1 -->
+    <button class="clear" onclick="clearDisplay()">AC</button>
+    <button class="del" onclick="deleteLast()">DEL</button>
+    <button class="operator" onclick="appendValue('/')">/</button>
+    <button class="operator" onclick="appendValue('*')">*</button>
+
+    <!-- ROW 2 -->
+    <button onclick="appendValue('7')">7</button>
+    <button onclick="appendValue('8')">8</button>
+    <button onclick="appendValue('9')">9</button>
+    <button class="operator" onclick="appendValue('-')">-</button>
+
+    <!-- ROW 3 -->
+    <button onclick="appendValue('4')">4</button>
+    <button onclick="appendValue('5')">5</button>
+    <button onclick="appendValue('6')">6</button>
+    <button class="operator" onclick="appendValue('+')">+</button>
+
+    <!-- ROW 4 -->
+    <button onclick="appendValue('1')">1</button>
+    <button onclick="appendValue('2')">2</button>
+    <button onclick="appendValue('3')">3</button>
+
+    <!-- ROW 5 -->
+    <button onclick="appendValue('0')">0</button>
+    <button onclick="appendValue('.')">.</button>
+
+    <!-- equal -->
+    <button class="equal" onclick="calculate()">=</button>
+
+  </div>
+
+</div>
+
+<script>
+
+let display = document.getElementById("display");
+
+function appendValue(v){
+  display.value += v;
+}
+
+function clearDisplay(){
+  display.value = "";
+}
+
+function deleteLast(){
+  display.value = display.value.slice(0,-1);
+}
+
+function calculate(){
+  try{
+    display.value = eval(display.value);
+  }catch{
+    display.value = "Error";
+  }
+}
+
+</script>
+
+</body>
+</html>

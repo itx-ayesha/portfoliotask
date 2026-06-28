@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Light Dark Theme</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+:root{
+    --bg:#ffffff;
+    --text:#082052;
+    --card:#f5f5f5;
+}
+
+.dark-mode{
+    --bg:#0b1220;
+    --text:#ffffff;
+    --card:#182235;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    transition:.4s;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container{
+    text-align:center;
+}
+
+.card{
+    background:var(--card);
+    padding:30px;
+    border-radius:20px;
+    margin-top:20px;
+    width:300px;
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    background:#082052;
+    color:white;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <button onclick="toggleTheme()">
+        Toggle Theme
+    </button>
+
+    <div class="card">
+        <h2>Hello World</h2>
+        <p>Light & Dark Theme Example</p>
+    </div>
+
+</div>
+
+<script>
+function toggleTheme(){
+    document.body.classList.toggle("dark-mode");
+}
+</script>
+
+</body>
+</html>
